@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MindBalance AI — Results</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+               M
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    MindBalance AI
+                </div>
+
+                <div class="brand-subtitle">
+                    Digital Wellbeing Intelligence
+                </div>
+
+            </div>
+
+        </div>
+
+        <a
+            href="index.html"
+            class="nav-link"
+        >
+            ← New Analysis
+        </a>
+
+    </header>
+
+
+    <main class="main-container results-container">
+
+
+        <!-- RESULT HERO -->
+
+        <section class="result-hero">
+
+            <div class="hero-badge">
+                YOUR DIGITAL WELLBEING RESULT
+            </div>
+
+            <h1 id="resultTitle">
+                Your Wellbeing Profile
+            </h1>
+
+            <p id="resultSubtitle">
+                Here is a personalized interpretation of your selected
+                lifestyle signals.
+            </p>
+
+        </section>
+
+
+        <!-- SCORE -->
+
+        <section class="score-layout">
+
+
+            <div class="score-card card">
+
+                <div
+                    class="score-ring"
+                    id="scoreRing"
+                >
+
+                    <div class="score-inner">
+
+                        <strong id="scoreValue">
+                            --
+                        </strong>
+
+                        <span>
+                            / 10
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="scoreCategory"
+                    class="score-category"
+                >
+                    --
+                </div>
+
+                <p>
+                    Wellbeing Score
+                </p>
+
+            </div>
+
+
+            <div class="score-explanation card">
+
+                <div class="info-card meaning-card">
+
+                    <span>
+                        MEANING
+                    </span>
+
+                    <h3>
+                        What this result means
+                    </h3>
+
+                    <p id="meaningText">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <div class="info-card risk-card">
+
+                    <span>
+                        RISKS
+                    </span>
+
+                    <h3>
+                        What to watch
+                    </h3>
+
+                    <p id="riskText">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <div class="info-card guidance-card">
+
+                    <span>
+                        GUIDANCE
+                    </span>
+
+                    <h3>
+                        Your next direction
+                    </h3>
+
+                    <p id="guidanceText">
+                        Loading...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POSITIVE + CONCERNS -->
+
+        <section class="two-column">
+
+
+            <div class="card result-list-card">
+
+                <div class="list-heading">
+
+                    <div class="list-icon positive-icon">
+                        +
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Positive Factors
+                        </h2>
+
+                        <p>
+                            Habits that are supporting your profile.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="positiveFactors">
+                </div>
+
+            </div>
+
+
+            <div class="card result-list-card">
+
+                <div class="list-heading">
+
+                    <div class="list-icon concern-icon">
+                        !
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Areas to Watch
+                        </h2>
+
+                        <p>
+                            Signals that may benefit from attention.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="concerns">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="card recommendations-section">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    04
+                </div>
+
+                <div>
+
+                    <h2>
+                        Personalized Guidance
+                    </h2>
+
+                    <p>
+                        Small practical actions you can take from here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="recommendations"
+                class="recommendation-grid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE SUMMARY -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div class="section-number">
+                    05
+                </div>
+
+                <div>
+
+                    <h2>
+                        Profile Summary
+                    </h2>
+
+                    <p>
+                        The information used for this prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="profileSummary"
+                class="profile-summary"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+
+        <section class="disclaimer">
+
+            <strong>
+                Important
+            </strong>
+
+            <p>
+                This application is an educational digital wellbeing
+                tool. Its score is not a medical diagnosis and should
+                not be used as a substitute for professional medical
+                or mental-health advice.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- CHATBOT -->
+
+    <div
+        id="chatbot"
+        class="chatbot"
+    >
+
+        <div class="chatbot-header">
+
+            <div>
+
+                <strong>
+                    MindBot
+                </strong>
+
+                <small>
+                    Wellbeing Assistant
+                </small>
+
+            </div>
+
+            <button
+                id="minimizeChat"
+                type="button"
+            >
+                −
+            </button>
+
+        </div>
+
+
+        <div
+            id="chatMessages"
+            class="chat-messages"
+        >
+
+            <div class="bot-message">
+
+                <span class="message-label">
+                    good question
+                </span>
+
+                <p>
+                    Welcome back! Ask me about your result or any
+                    digital wellbeing habit.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            id="chatForm"
+            class="chat-input-area"
+        >
+
+            <input
+                id="chatInput"
+                type="text"
+                placeholder="Ask MindBot..."
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <button
+        id="openChat"
+        class="chat-open-button"
+        type="button"
+    >
+        💬
+    </button>
+
+
+    <script src="js/chatbot.js"></script>
+
+    <script src="js/results.js"></script>
+
+</body>
+
+</html>
