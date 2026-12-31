@@ -1,28 +1,76 @@
+
 from pathlib import Path
+
 import joblib
 import pandas as pd
 
 
 # ============================================================
-# PATHS
+# PATH CONFIGURATION
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+# Location of this prediction.py file
+BACKEND_DIR = Path(__file__).resolve().parent
 
-MODEL_PATH = BASE_DIR / "model" / "trained_model.pkl"
+# Main project directory
+PROJECT_DIR = BACKEND_DIR.parent
 
 
 # ============================================================
-# LOAD MODEL
+# MODEL PATH
 # ============================================================
 
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        f"Model file not found: {MODEL_PATH}\n"
-        "Put trained_model.pkl inside the model folder."
+# First preference: model folder in project root
+# Second preference: model folder inside backend
+
+MODEL_LOCATIONS = [
+    PROJECT_DIR / "model" / "trained_model.pkl",
+    BACKEND_DIR / "model" / "trained_model.pkl",
+]
+
+MODEL_PATH = next(
+    (
+        path
+        for path in MODEL_LOCATIONS
+        if path.is_file()
+    ),
+    None
+)
+
+
+# ============================================================
+# CHECK MODEL FILE
+# ============================================================
+
+if MODEL_PATH is None:
+
+    searched_paths = "\n".join(
+        str(path) for path in MODEL_LOCATIONS
     )
 
-model = joblib.load(MODEL_PATH)
+    raise FileNotFoundError(
+        "Trained ML model could not be found.\n"
+        "Expected trained_model.pkl at one of these locations:\n"
+        f"{searched_paths}"
+    )
+
+
+# ============================================================
+# LOAD TRAINED MODEL
+# ============================================================
+
+try:
+
+    model = joblib.load(MODEL_PATH)
+
+    print("ML model loaded successfully!")
+    print(f"Model location: {MODEL_PATH}")
+
+except Exception as error:
+
+    raise RuntimeError(
+        f"Failed to load ML model: {error}"
+    ) from error
 
 
 # ============================================================
@@ -46,12 +94,25 @@ FEATURE_NAMES = [
 
 
 # ============================================================
-# PREDICTION
+# PREDICTION FUNCTION
 # ============================================================
 
 def predict(data: dict):
 
-    # Create dataframe using EXACT training feature order
+    # Check that all required features are present
+    missing_features = [
+        feature
+        for feature in FEATURE_NAMES
+        if feature not in data
+    ]
+
+    if missing_features:
+
+        raise ValueError(
+            f"Missing input features: {missing_features}"
+        )
+
+    # Create DataFrame using exact training feature order
     df = pd.DataFrame(
         [[
             data["Study_Hours"],
@@ -70,23 +131,33 @@ def predict(data: dict):
         columns=FEATURE_NAMES,
     )
 
-    # Predict
+    # Generate prediction
     raw_prediction = float(model.predict(df)[0])
 
-    # --------------------------------------------------------
-    # Normalize prediction to 0-10
-    # --------------------------------------------------------
+    # ========================================================
+    # NORMALIZE PREDICTION TO 0-10
+    # ========================================================
 
     if 0 <= raw_prediction <= 10:
+
         score = raw_prediction
 
     elif 0 <= raw_prediction <= 100:
+
         score = raw_prediction / 10
 
     else:
-        score = max(0.0, min(10.0, raw_prediction))
+
+        score = max(
+            0.0,
+            min(10.0, raw_prediction)
+        )
 
     score = round(score, 2)
+
+    # ========================================================
+    # RETURN RESULT
+    # ========================================================
 
     return {
         "raw_prediction": round(raw_prediction, 4),

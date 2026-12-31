@@ -1,18 +1,19 @@
-from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi import HTTPException
-
 from pydantic import BaseModel, Field
 
 
-try:
+# ============================================================
+# IMPORT BACKEND MODULES
+# Supports both local and Render execution
+# ============================================================
+
+if __package__:
     from .prediction import predict
     from .recommendations import generate_recommendations
     from .chatbot import chat
-
-except ImportError:
+else:
     from prediction import predict
     from recommendations import generate_recommendations
     from chatbot import chat
@@ -35,18 +36,14 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
         "http://127.0.0.1:5501",
         "http://localhost:5501",
     ],
-
     allow_credentials=True,
-
     allow_methods=["*"],
-
     allow_headers=["*"],
 )
 
@@ -57,40 +54,22 @@ app.add_middleware(
 
 class PredictionRequest(BaseModel):
 
-    Study_Hours: float = Field(
-        ...,
-        ge=0,
-        le=16
-    )
+    Study_Hours: float = Field(..., ge=0, le=16)
 
-    Age: float = Field(
-        ...,
-        ge=13,
-        le=70
-    )
+    Age: float = Field(..., ge=13, le=70)
 
     Avg_Daily_Usage_Hours: float = Field(
-        ...,
-        ge=0,
-        le=16
+        ..., ge=0, le=16
     )
 
-    Daily_Unlocks: int = Field(
-        ...,
-        ge=0,
-        le=300
-    )
+    Daily_Unlocks: int = Field(..., ge=0, le=300)
 
     Physical_Activity_Hours: float = Field(
-        ...,
-        ge=0,
-        le=8
+        ..., ge=0, le=8
     )
 
     Sleep_Hours_Per_Night: float = Field(
-        ...,
-        ge=2,
-        le=12
+        ..., ge=2, le=12
     )
 
     Stress_Level: str
@@ -130,7 +109,7 @@ def root():
 
 
 # ============================================================
-# HEALTH
+# HEALTH CHECK
 # ============================================================
 
 @app.get("/api/health")
@@ -151,12 +130,18 @@ def make_prediction(request: PredictionRequest):
 
     try:
 
-        data = request.model_dump()
+        # Compatible with Pydantic v1 and v2
+        if hasattr(request, "model_dump"):
+            data = request.model_dump()
+        else:
+            data = request.dict()
 
+        # Generate ML prediction
         prediction_result = predict(data)
 
         score = prediction_result["score"]
 
+        # Generate personalized recommendations
         recommendations = generate_recommendations(
             data,
             score
@@ -176,7 +161,10 @@ def make_prediction(request: PredictionRequest):
 
         raise HTTPException(
             status_code=500,
-            detail="Prediction failed. Please check the model and input data."
+            detail=(
+                "Prediction failed. "
+                "Please check the model and input data."
+            )
         )
 
 
@@ -202,8 +190,9 @@ def chatbot(request: ChatRequest):
             "label": "general question",
             "source": "local",
             "answer": (
-                "I am having trouble reaching the AI service right now, "
-                "but I can still help with digital wellbeing, sleep, "
-                "screen time, study habits and healthy routines."
+                "I am having trouble reaching the AI service "
+                "right now, but I can still help with digital "
+                "wellbeing, sleep, screen time, study habits "
+                "and healthy routines."
             )
         }
